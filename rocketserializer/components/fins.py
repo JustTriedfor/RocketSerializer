@@ -193,8 +193,8 @@ def search_free_form_fins(bs, elements):
         free form fin set. The keys of the free form fin set dicts are:
         "name", "number", "shape_points", "position", "cant_angle", "section".
         The shape points are [x, y] pairs in meters, where x points to the aft
-        of the rocket and y is the distance to the body. The first one is the
-        leading edge of the root chord, and the last one is its trailing edge.
+        of the rocket and y is the distance to the body. x is measured from the
+        first point, which is at "position", and it can be negative.
     """
     settings = {}
     fins = bs.find_all("freeformfinset")

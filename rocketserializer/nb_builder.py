@@ -77,20 +77,27 @@ class NotebookBuilder:
         return nb
 
     def build_imports(self, nb: nbf.v4.new_notebook) -> nbf.v4.new_notebook:
-        # install rocketpy, the time trigger of the parachutes is not in the old ones
+        # install rocketpy. The time trigger of the parachutes and the free form fins
+        # are not in the old ones, so only ask for a newer one if the rocket needs it
         uses_time_trigger = any(
             self.__get_trigger(parachute).startswith("(")
             for parachute in self.parameters["parachutes"].values()
         )
-        version = ">=1.14,<=2.0" if uses_time_trigger else "<=2.0"
+        uses_free_form_fins = len(self.parameters.get("free_form_fins", {})) > 0
+        if uses_time_trigger:
+            version = ">=1.14,<=2.0"
+        elif uses_free_form_fins:
+            version = ">=1.6,<=2.0"
+        else:
+            version = "<=2.0"
         text = f'%pip install "rocketpy{version}"\n'
         nb["cells"].append(nbf.v4.new_code_cell(text))
 
         # import classes
         text = (
             "from rocketpy import Environment, SolidMotor, Rocket, Flight, "
-            + "TrapezoidalFins, EllipticalFins, FreeFormFins, RailButtons, "
-            + "NoseCone, Tail, Parachute\n"
+            + "TrapezoidalFins, EllipticalFins, RailButtons, NoseCone, Tail, Parachute"
+            + (", FreeFormFins\n" if uses_free_form_fins else "\n")
         )
         text += "import datetime\n"
         nb["cells"].append(nbf.v4.new_code_cell(text))

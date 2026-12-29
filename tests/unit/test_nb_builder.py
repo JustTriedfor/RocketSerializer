@@ -180,6 +180,7 @@ def test_free_form_fins_are_added_to_the_rocket(parameters, tmp_path):
     cells = build_code(parameters, tmp_path)
 
     assert "FreeFormFins" in next(cell for cell in cells if "import" in cell)
+    assert '"rocketpy>=1.6,<=2.0"' in cells[0]
     created = [cell for cell in cells if "= FreeFormFins(" in cell]
     assert [cell.split(" = ")[0] for cell in created] == [
         "free_form_fins[0]",
@@ -192,6 +193,14 @@ def test_free_form_fins_are_added_to_the_rocket(parameters, tmp_path):
     names, positions = surfaces.split("positions=")
     assert names.index("free_form_fins[0]") < names.index("free_form_fins[1]")
     assert positions.index("0.75, 1.25") > 0
+
+
+def test_older_rocketpy_works_without_free_form_fins(parameters, tmp_path):
+    """RocketPy has FreeFormFins since 1.6, so only import it if it is needed."""
+    parameters["free_form_fins"] = {}
+    cells = build_code(parameters, tmp_path)
+    assert '"rocketpy<=2.0"' in cells[0]
+    assert not any("FreeFormFins" in cell for cell in cells)
 
 
 def test_parameters_without_free_form_fins(parameters, tmp_path):
