@@ -87,7 +87,7 @@ class NotebookBuilder:
         if uses_time_trigger:
             version = ">=1.14,<=2.0"
         elif uses_free_form_fins:
-            version = ">=1.6,<=2.0"
+            version = ">=1.6.1,<=2.0"  # 1.6.0 rejects dry_mass=0
         else:
             version = "<=2.0"
         text = f'%pip install "rocketpy{version}"\n'

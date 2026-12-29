@@ -180,7 +180,7 @@ def test_free_form_fins_are_added_to_the_rocket(parameters, tmp_path):
     cells = build_code(parameters, tmp_path)
 
     assert "FreeFormFins" in next(cell for cell in cells if "import" in cell)
-    assert '"rocketpy>=1.6,<=2.0"' in cells[0]
+    assert '"rocketpy>=1.6.1,<=2.0"' in cells[0]
     created = [cell for cell in cells if "= FreeFormFins(" in cell]
     assert [cell.split(" = ")[0] for cell in created] == [
         "free_form_fins[0]",
