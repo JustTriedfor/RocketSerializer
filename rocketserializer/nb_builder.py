@@ -20,6 +20,7 @@ class NotebookBuilder:
         self.encoding = encoding
         self.trapezoidal_fins_check = False
         self.elliptical_fins_check = False
+        self.free_form_fins_check = False
         self.__extract_output_folder_from_parameters_json()
         self.read()
         self.process()
@@ -88,8 +89,8 @@ class NotebookBuilder:
         # import classes
         text = (
             "from rocketpy import Environment, SolidMotor, Rocket, Flight, "
-            + "TrapezoidalFins, EllipticalFins, RailButtons, NoseCone, Tail, "
-            + "Parachute\n"
+            + "TrapezoidalFins, EllipticalFins, FreeFormFins, RailButtons, "
+            + "NoseCone, Tail, Parachute\n"
         )
         text += "import datetime\n"
         nb["cells"].append(nbf.v4.new_code_cell(text))
@@ -288,6 +289,12 @@ class NotebookBuilder:
                     f"{self.parameters['elliptical_fins'][str(i)]['position']}, "
                 )
         # free form fins
+        if self.free_form_fins_check:
+            for i in range(len(self.parameters["free_form_fins"])):
+                surface_text += f"free_form_fins[{i}], "
+                position_text += (
+                    f"{self.parameters['free_form_fins'][str(i)]['position']}, "
+                )
 
         # adding tails
         for i in range(len(self.parameters["tails"])):
@@ -395,6 +402,27 @@ class NotebookBuilder:
         else:
             pass
         # free form fins
+        # files from older versions do not have this key
+        free_form_fins = self.parameters.get("free_form_fins", {})
+        if len(free_form_fins) > 0:
+            self.free_form_fins_check = True
+            fin_counter += len(free_form_fins)
+            text = "free_form_fins = {}\n"
+            nb["cells"].append(nbf.v4.new_code_cell(text))
+            for i in range(len(free_form_fins)):
+                free_form_fins_i = free_form_fins[str(i)]
+                number = free_form_fins_i["number"]
+                name = free_form_fins_i["name"]
+
+                text = f"free_form_fins[{i}] = FreeFormFins(\n"
+                text += f"    n={number},\n"
+                text += f"    shape_points={free_form_fins_i['shape_points']},\n"
+                text += f"    rocket_radius={self.parameters['rocket']['radius']},\n"
+                text += f"    cant_angle={free_form_fins_i['cant_angle']},\n"
+                text += f"    name={name!r},\n"
+                text += ")\n\n"
+                nb["cells"].append(nbf.v4.new_code_cell(text))
+            logger.info("[NOTEBOOK BUILDER] Free form fins created.")
         # checking if fins were added
         if fin_counter > 0:
             logger.info(

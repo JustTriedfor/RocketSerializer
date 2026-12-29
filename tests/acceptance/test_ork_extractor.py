@@ -80,6 +80,13 @@ def find_differences(actual, expected, path=""):
                 yield f"{key_path}: missing key"
             else:
                 yield from find_differences(actual[key], expected[key], key_path)
+    elif isinstance(expected, list) and any(isinstance(x, list) for x in expected):
+        # pytest.approx does not support nested lists
+        if not isinstance(actual, list) or len(actual) != len(expected):
+            yield f"{path}: got {actual!r}, expected {expected!r}"
+        else:
+            for idx, items in enumerate(zip(actual, expected)):
+                yield from find_differences(*items, f"{path}[{idx}]")
     elif isinstance(expected, (list, int, float)):
         if actual != pytest.approx(expected, rel=1e-6, nan_ok=True):
             yield f"{path}: got {actual!r}, expected {expected!r}"
@@ -93,6 +100,7 @@ def test_positions_match_openrocket(settings_and_locations):
     for fins, fin_type in [
         ("trapezoidal_fins", "TrapezoidFinSet"),
         ("elliptical_fins", "EllipticalFinSet"),
+        ("free_form_fins", "FreeformFinSet"),
     ]:
         assert len(settings[fins]) == len(locations.get(fin_type, []))
         for fin in settings[fins].values():

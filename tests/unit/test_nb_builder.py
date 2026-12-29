@@ -163,3 +163,39 @@ def test_power_series_nose_cone_gets_its_exponent(parameters, tmp_path):
     cells = build_code(parameters, tmp_path)
     nose = next(cell for cell in cells if cell.startswith("nosecone = NoseCone("))
     assert "power=0.75," in nose
+
+
+def test_free_form_fins_are_added_to_the_rocket(parameters, tmp_path):
+    fins = {
+        "name": "Fins",
+        "number": 4,
+        "shape_points": [[0.0, 0.0], [0.05, 0.1], [0.2, 0.0]],
+        "position": 1.25,
+        "cant_angle": 0.0,
+        "section": "square",
+    }
+    # Sets with any number of fins are added, like the other types of fins
+    single = {**fins, "name": "Single fin", "number": 1, "position": 0.75}
+    parameters["free_form_fins"] = {"0": single, "1": fins}
+    cells = build_code(parameters, tmp_path)
+
+    assert "FreeFormFins" in next(cell for cell in cells if "import" in cell)
+    created = [cell for cell in cells if "= FreeFormFins(" in cell]
+    assert [cell.split(" = ")[0] for cell in created] == [
+        "free_form_fins[0]",
+        "free_form_fins[1]",
+    ]
+    assert "n=1," in created[0] and "n=4," in created[1]
+    assert "shape_points=[[0.0, 0.0], [0.05, 0.1], [0.2, 0.0]]," in created[1]
+
+    surfaces = next(cell for cell in cells if cell.startswith("rocket.add_surfaces("))
+    names, positions = surfaces.split("positions=")
+    assert names.index("free_form_fins[0]") < names.index("free_form_fins[1]")
+    assert positions.index("0.75, 1.25") > 0
+
+
+def test_parameters_without_free_form_fins(parameters, tmp_path):
+    """The files from older versions do not have this section."""
+    parameters.pop("free_form_fins")
+    cells = build_code(parameters, tmp_path)
+    assert not any("free_form_fins" in cell for cell in cells)

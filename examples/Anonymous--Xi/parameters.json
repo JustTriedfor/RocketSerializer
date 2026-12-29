@@ -16,6 +16,7 @@
         "inclination": 85.0,
         "rail_length": 9.0
     },
+    "free_form_fins": {},
     "id": {
         "comment": null,
         "designer": null,

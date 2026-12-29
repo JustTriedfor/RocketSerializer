@@ -5,7 +5,10 @@ import jpype
 import pytest
 from bs4 import BeautifulSoup
 
-from rocketserializer.components.fins import search_trapezoidal_fins
+from rocketserializer.components.fins import (
+    search_free_form_fins,
+    search_trapezoidal_fins,
+)
 from rocketserializer.components.open_rocket_wrangler import (
     match_elements,
     process_elements_position,
@@ -36,6 +39,33 @@ def test_fins_with_the_same_name_keep_their_own_position():
     )
     fins = search_trapezoidal_fins(make_fins("Fins", "Canards", "Fins"), elements)
     assert [fin["position"] for fin in fins.values()] == [1.0, 1.5, 2.0]
+
+
+def test_free_form_fins_keep_their_shape_and_position():
+    fins = "".join(
+        f"<freeformfinset><name>Fins</name><fincount>{number}</fincount>"
+        "<crosssection>airfoil</crosssection><cant>1.5</cant><finpoints>"
+        f'<point x="0.0" y="0.0"/><point x="{tip}" y="0.1"/><point x="0.2" y="0.0"/>'
+        "</finpoints></freeformfinset>"
+        for number, tip in [(4, -0.05), (3, 0.15)]
+    )
+    bs = BeautifulSoup(f"<rocket>{fins}</rocket>", features="xml")
+    elements = make_elements(
+        ("FreeformFinSet", "Fins", 1.0),
+        ("TrapezoidFinSet", "Fins", 1.5),
+        ("FreeformFinSet", "Fins", 2.0),
+    )
+    assert search_free_form_fins(bs, elements) == {
+        idx: {
+            "name": "Fins",
+            "number": number,
+            "shape_points": [[0.0, 0.0], [tip, 0.1], [0.2, 0.0]],
+            "position": position,
+            "cant_angle": 1.5,
+            "section": "airfoil",
+        }
+        for idx, (number, tip, position) in enumerate([(4, -0.05, 1.0), (3, 0.15, 2.0)])
+    }
 
 
 def make_component(kind, name, position=0.0, children=()):

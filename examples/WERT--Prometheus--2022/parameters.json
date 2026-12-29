@@ -16,6 +16,33 @@
         "inclination": 84.0,
         "rail_length": 5.1816
     },
+    "free_form_fins": {
+        "0": {
+            "cant_angle": 0.0,
+            "name": "Freeform fin set #1",
+            "number": 3,
+            "position": 1.874292,
+            "section": "airfoil",
+            "shape_points": [
+                [
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.095504,
+                    0.14
+                ],
+                [
+                    0.235204,
+                    0.14
+                ],
+                [
+                    0.330708,
+                    0.0
+                ]
+            ]
+        }
+    },
     "id": {
         "comment": "The best goddamn rocket this side of Saugeen",
         "designer": "Western Engineering Rocket Team",

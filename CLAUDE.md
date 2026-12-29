@@ -72,7 +72,7 @@ The optional sections (fins, tails, parachutes and rail buttons) are wrapped in 
 in the element positions, aborts the extraction, since the notebook can't be built
 without them. It assembles a `settings` dict whose top-level keys are the contract with
 everything downstream: `id`, `environment`, `rocket`, `nosecones`, `trapezoidal_fins`,
-`elliptical_fins`, `tails`, `parachutes`, `rail_buttons`, `motors`, `flight`,
+`elliptical_fins`, `free_form_fins`, `tails`, `parachutes`, `rail_buttons`, `motors`, `flight`,
 `stored_results`.
 
 **3. Component layer — `rocketserializer/components/`**

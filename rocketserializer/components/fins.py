@@ -174,8 +174,78 @@ def search_elliptical_fins(bs, elements):
     return settings
 
 
-def search_free_form_fins(bs, elements):  # pylint: disable=unused-argument
-    return {}
+def search_free_form_fins(bs, elements):
+    """Search for free form fins in the bs and return the settings as a dict.
+    It is flexible in the sense that it can handle multiple free form fin sets.
+
+    Parameters
+    ----------
+    bs : BeautifulSoup
+        The BeautifulSoup object of the open rocket file.
+    elements : dict
+        Dictionary with the settings for the elements of the rocket.
+
+    Returns
+    -------
+    settings : dict
+        Dictionary with the settings for the free form fins. The keys are
+        integers and the values are dicts containing the settings for each
+        free form fin set. The keys of the free form fin set dicts are:
+        "name", "number", "shape_points", "position", "cant_angle", "section".
+        The shape points are [x, y] pairs in meters, where x points to the aft
+        of the rocket and y is the distance to the body. The first one is the
+        leading edge of the root chord, and the last one is its trailing edge.
+    """
+    settings = {}
+    fins = bs.find_all("freeformfinset")
+    logger.info("A total of %d free form fin sets were detected", len(fins))
+
+    if len(fins) == 0:
+        logger.info("Since no free form fins were detected, returning empty dictionary")
+        return settings
+
+    fin_elements = match_elements(fins, elements, "FreeformFinSet")
+    for idx, fin in enumerate(fins):
+        logger.info(
+            "Starting collecting the settings for the free form fin set number '%d'",
+            idx,
+        )
+        label = getattr(fin.find("name"), "text", "")
+
+        n_fin = int(getattr(fin.find("fincount"), "text", "0"))
+        logger.info("Number of fins retrieved: %d", n_fin)
+
+        shape_points = [
+            [float(point["x"]), float(point["y"])]
+            for point in fin.find("finpoints").find_all("point")
+        ]
+        logger.info("Shape retrieved, with %d points", len(shape_points))
+
+        cant_angle = float(getattr(fin.find("cant"), "text", "0"))
+        logger.info("Cant angle retrieved: %f", cant_angle)
+
+        section = getattr(fin.find("crosssection"), "text", "")
+        logger.info("Crosssection format retrieved")
+
+        fin_settings = {
+            "name": label,
+            "number": n_fin,
+            "shape_points": shape_points,
+            "position": fin_elements[idx]["position"],
+            "cant_angle": cant_angle,
+            "section": section,
+        }
+
+        settings[idx] = fin_settings
+
+        logger.info(
+            "Free form fin set number '%d' was defined:\n%s",
+            idx,
+            _dict_to_string(fin_settings, indent=23),
+        )
+
+    logger.info("Finished collecting all the free form fins.")
+    return settings
 
 
 # TODO: support for tubefinset (low priority)

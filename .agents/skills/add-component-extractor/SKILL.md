@@ -29,7 +29,7 @@ In `ork_extractor.py`:
    `nb_builder.py` and the acceptance golden files — don't rename existing keys casually.
 
 Current keys: `id`, `environment`, `rocket`, `nosecones`, `trapezoidal_fins`,
-`elliptical_fins`, `tails`, `parachutes`, `rail_buttons`, `motors`, `flight`,
+`elliptical_fins`, `free_form_fins`, `tails`, `parachutes`, `rail_buttons`, `motors`, `flight`,
 `stored_results` (plus `rocket.drag_curve` and `motors.thrust_source` which point to CSVs
 written into the output folder).
 

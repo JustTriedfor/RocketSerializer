@@ -78,6 +78,7 @@ def test_error_in_required_section_aborts(run_extractor, monkeypatch, function):
     [
         ("search_trapezoidal_fins", "trapezoidal_fins"),
         ("search_elliptical_fins", "elliptical_fins"),
+        ("search_free_form_fins", "free_form_fins"),
         ("search_transitions", "tails"),
         ("search_parachutes", "parachutes"),
         ("search_rail_buttons", "rail_buttons"),

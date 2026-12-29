@@ -16,6 +16,33 @@
         "inclination": 85.0,
         "rail_length": 12.0
     },
+    "free_form_fins": {
+        "0": {
+            "cant_angle": 0.0,
+            "name": "Freeform fin set",
+            "number": 4,
+            "position": 4.468000000000001,
+            "section": "square",
+            "shape_points": [
+                [
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.18,
+                    0.1
+                ],
+                [
+                    0.28,
+                    0.1
+                ],
+                [
+                    0.28,
+                    0.0
+                ]
+            ]
+        }
+    },
     "id": {
         "comment": "Need to add 30 cm here possibly ??????",
         "designer": null,

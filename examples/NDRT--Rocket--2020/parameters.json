@@ -16,6 +16,58 @@
         "inclination": 85.0,
         "rail_length": 2.7432000000000003
     },
+    "free_form_fins": {
+        "0": {
+            "cant_angle": 0.0,
+            "name": "Freeform fin set",
+            "number": 1,
+            "position": 2.7911529752604167,
+            "section": "square",
+            "shape_points": [
+                [
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.010964765624999998,
+                    0.02815166666666667
+                ],
+                [
+                    0.04597934570312501,
+                    0.02794
+                ],
+                [
+                    0.05364702473958334,
+                    0.0
+                ]
+            ]
+        },
+        "1": {
+            "cant_angle": 0.0,
+            "name": "Freeform fin set",
+            "number": 1,
+            "position": 3.2229529752604167,
+            "section": "square",
+            "shape_points": [
+                [
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.010964765624999998,
+                    0.02815166666666667
+                ],
+                [
+                    0.04597934570312501,
+                    0.02794
+                ],
+                [
+                    0.05364702473958334,
+                    0.0
+                ]
+            ]
+        }
+    },
     "id": {
         "comment": "Actual weight: 68 ozNoseconre + epoxy: 69.7 oz",
         "designer": null,
