@@ -158,6 +158,15 @@ def test_output_of_black_in_another_encoding(parameters, tmp_path, monkeypatch, 
     assert "Black formatting applied" in caplog.text
 
 
+def test_nose_cone_narrower_than_the_rocket(parameters, tmp_path):
+    parameters["nosecones"]["base_radius"] = 0.005
+    parameters["rocket"]["radius"] = 0.0575
+    cells = build_code(parameters, tmp_path)
+    nose = next(cell for cell in cells if cell.startswith("nosecone = NoseCone("))
+    assert "    base_radius=0.005," in nose
+    assert "rocket_radius=0.0575," in nose
+
+
 def test_power_series_nose_cone_gets_its_exponent(parameters, tmp_path):
     parameters["nosecones"].update(kind="powerseries", noseShapeParameter=0.75)
     cells = build_code(parameters, tmp_path)

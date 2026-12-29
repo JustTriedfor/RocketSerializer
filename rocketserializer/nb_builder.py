@@ -313,7 +313,7 @@ class NotebookBuilder:
         text += f"    kind='{self.parameters['nosecones']['kind']}',\n"
         if self.parameters["nosecones"]["kind"] == "powerseries":
             text += f"    power={self.parameters['nosecones']['noseShapeParameter']},\n"
-        text += f"    base_radius={self.parameters['rocket']['radius']},\n"
+        text += f"    base_radius={self.parameters['nosecones']['base_radius']},\n"
         text += f"    rocket_radius={self.parameters['rocket']['radius']},\n"
         text += f"    name={self.parameters['nosecones']['name']!r},\n"
         text += ")\n"
